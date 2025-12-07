@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portfolio | CS Department</title>
+    <style>
+        /* Modern CS Student Aesthetic */
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --bg-color: #f8f9fa;
+            --text-color: #333;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 5rem 1rem;
+            background: white;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin: 4rem 0 2rem;
+            font-size: 2rem;
+            color: var(--primary-color);
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-header::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-color);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- INFOGRAPHICS GRID --- */
+        .infographics-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2.5rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            flex: 0 1 350px;
+            min-width: 320px;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- MODERN IMAGE CONTAINER --- */
+        .media-container {
+            width: 100%;
+            height: 400px;
+            background-color: #f4f4f4;
+            position: relative;
+            border-bottom: 1px solid #eee;
+            overflow: hidden;
+        }
+
+        /* This CSS ensures the image covers the box without distortion.
+           object-position: top; ensures we see the TITLE of the infographic 
+           instead of the middle or bottom.
+        */
+        .media-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        /* Subtle zoom effect on the image when hovering */
+        .project-card:hover .media-container img {
+            transform: scale(1.03);
+        }
+
+        .media-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border: none;
+            background-color: black;
+        }
+
+        /* CARD CONTENT */
+        .card-content {
+            padding: 1.8rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-content h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            text-align: center;
+        }
+
+        .card-content p {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        /* MODERN BUTTONS */
+        .btn-group {
+            margin-top: auto;
+            display: flex;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 0;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            flex: 1;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* --- ADVOCACY VIDEO SECTION --- */
+        .video-section {
+            margin-top: 5rem;
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            border: 1px solid #eee;
+        }
+
+        .video-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* --- TEAM SECTION STYLES --- */
+        .bio-section {
+            background-color: #fff;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            margin-top: 4rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .team-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-top: 2rem;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .team-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            border: 1px solid #eee;
+            transition: transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            text-align: left;
+            gap: 2.5rem;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .img-wrapper {
+            flex-shrink: 0;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--accent-color);
+        }
+
+        .img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .bio-content {
+            flex-grow: 1;
+        }
+
+        .team-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.3rem;
+            font-size: 1.5rem;
+        }
+
+        .role {
+            display: block;
+            color: var(--accent-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .team-card p {
+            color: #555;
+            font-size: 1rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        /* Mobile Responsive for Team Cards */
+        @media (max-width: 768px) {
+            .team-card {
+                flex-direction: column;
+                text-align: center;
+                gap: 1.5rem;
+                padding: 2rem;
+            }
+
+            .img-wrapper {
+                margin: 0 auto;
+                width: 150px;
+                height: 150px;
+            }
+
+            .team-card p {
+                text-align: justify;
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--primary-color);
+            color: white;
+            margin-top: 5rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h1>CS Portfolio</h1>
+        <ul>
+            <li><a href="#infographics">Infographics</a></li>
+            <li><a href="#video">Advocacy</a></li>
+            <li><a href="#bio">Biography</a></li>
+        </ul>
+    </nav>
+
+    <div class="hero">
+        <h2>Our Digital Portfolio</h2>
+        <p>A compilation of academic projects, advocacy campaigns, and creative works by our Computer Science group.</p>
+    </div>
+
+    <div class="container">
+
+        <h2 class="section-header" id="infographics">Infographics Collection</h2>
+
+        <div class="infographics-wrapper">
+
+            <article class="project-card">
+                <div class="media-container">
+                    <img src="Projects/infographic.jpg" alt="Mechanical Computing Era Preview">
+                </div>
+                <div class="card-content">
+                    <h3>The Mechanical<br>Computing Era</h3>
+                    <p>
+                        A historical deep-dive into the Pre-1940s Mechanical Computing Era, visualizing the evolution of
+                        computation from the Abacus to the Differential Analyzer.
+                    </p>
+                    <div class="btn-group">
+                        <a href="Projects/infographic.jpg" target="_blank" class="btn">View Infographic</a>
+                        <a href="Projects/infographic.jpg" download class="btn btn-outline">Download</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div class="media-container">
+                    <img src="Projects/infographic2.jpg" alt="Modern Computing Era Preview">
+                </div>
+                <div class="card-content">
+                    <h3>The Modern Era:<br>Tech Pillars</h3>
+                    <p>
+                        A comprehensive breakdown of the three pillars of the 2000s–Present: Mobile Computing, Social
+                        Media, and AI. This project explores their societal impact.
+                    </p>
+                    <div class="btn-group">
+                        <a href="Projects/infographic2.jpg" target="_blank" class="btn">View Infographic</a>
+                        <a href="Projects/infographic2.jpg" download class="btn btn-outline">Download</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div class="media-container">
+                    <img src="Projects/infographic3.jpg" alt="Digital Timeline Preview">
+                </div>
+                <div class="card-content">
+                    <h3>The Digital Timeline<br>(2000–2024)</h3>
+                    <p>
+                        A chronological journey through the digital age, mapping key milestones from the early rise of
+                        smartphones to the recent dominance of Generative AI.
+                    </p>
+                    <div class="btn-group">
+                        <a href="Projects/infographic3.jpg" target="_blank" class="btn">View Infographic</a>
+                        <a href="Projects/infographic3.jpg" download class="btn btn-outline">Download</a>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+
+        <h2 class="section-header" id="video">Advocacy Campaign</h2>
+
+        <div class="video-section">
+            <div class="video-wrapper">
+                <div class="media-container" style="background-color: #000; height: 500px; border-radius: 8px;">
+                    <video controls controlsList="nodownload">
+                        <source src="Projects/advocacy.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div style="margin-top: 2rem;">
+                    <h3 style="color: var(--primary-color); font-size: 1.5rem; margin-bottom: 10px;">Stop Cyberbullying
+                    </h3>
+                    <p style="max-width: 600px; margin: 0 auto 20px; color: #555; font-size: 1.1rem;">
+                        A compelling visual advocacy campaign designed to break the silence surrounding online
+                        harassment. This video illustrates the mental health impacts of bullying and empowers youth to
+                        speak up.
+                    </p>
+                    <div style="display: flex; justify-content: center;">
+                        <a href="Projects/advocacy.mp4" download class="btn btn-outline"
+                            style="min-width: 250px; flex: 0;">Download High-Res Video</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="bio-section" id="bio">
+            <h2 class="section-header">About the Team</h2>
+
+            <div class="team-grid">
+
+                <div class="team-card">
+                    <div class="img-wrapper">
+                        <img src="Profiles/angeline.jpg" alt="Angeline I. Lagadon">
+                    </div>
+                    <div class="bio-content">
+                        <h3>Angeline I. Lagadon</h3>
+                        <span class="role">Creative | Visual Storyteller</span>
+                        <p>
+                            I am an artist and observer dedicated to turning emotions into visual experiences.
+                            Deeply inspired by the narrative depth of anime and the boundless resources of the internet,
+                            I approach every project with imagination and care. I am soft-hearted by nature but
+                            disciplined in my pursuit of beauty. I believe in the power of stories to shape
+                            self-perception and in the strength found in kindness and connection.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="img-wrapper">
+                        <img src="Profiles/dhivinne.jpg" alt="Dhivinne M. Agustin">
+                    </div>
+                    <div class="bio-content">
+                        <h3>Dhivinne M. Agustin</h3>
+                        <span class="role">Empathetic Observer | Values-Driven</span>
+                        <p>
+                            I am a thoughtful observer who transitions from quiet focus to genuine warmth once a
+                            connection is built. Deeply inspired by the comfort of nature and the optimism of light, I
+                            approach every interaction with empathy and an open mind. I am sensitive by nature but
+                            grounded in my commitment to understanding others, even in difficult moments. I believe in
+                            the resilience found in kindness and envision a future built on peace and gentle
+                            authenticity.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="img-wrapper">
+                        <img src="Profiles/khanna.jpg" alt="Khanna Fervie U. Belisario">
+                    </div>
+                    <div class="bio-content">
+                        <h3>Khanna Fervie U. Belisario</h3>
+                        <span class="role">Strategic Thinker | Lifelong Learner</span>
+                        <p>
+                            I am a dedicated learner and observer committed to continuous growth and self-discovery.
+                            Balancing the strategic logic of chess with the imaginative scope of fiction, I approach the
+                            world with curiosity and a desire to understand human dynamics. I am introspective by
+                            nature, constantly analyzing my strengths and values to make thoughtful, knowledge-based
+                            decisions. I believe in the power of self-awareness as the foundation for navigating life
+                            with purpose and integrity.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="img-wrapper">
+                        <img src="Profiles/hannah.jpg" alt="Hannah Grace P. Ganotisi">
+                    </div>
+                    <div class="bio-content">
+                        <h3>Hannah Grace P. Ganotisi</h3>
+                        <span class="role">Faith-Driven | Growth-Oriented</span>
+                        <p>
+                            I am a purpose-driven individual who views personal development as a continuous process of
+                            unfolding potential. Deeply grounded in faith and the support of family, I approach life
+                            with gratitude and a steady sense of purpose. I am compassionate by nature and committed to
+                            a future in the medical field, where I aim to not only heal but serve as a source of light
+                            for others. I believe in the power of service and the strength found in spiritual
+                            steadfastness to navigate every season of life.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="img-wrapper">
+                        <img src="Profiles/edralyn.jpg" alt="Edralyn C. Karganilla">
+                    </div>
+                    <div class="bio-content">
+                        <h3>Edralyn C. Karganilla</h3>
+                        <span class="role">Goal-Oriented | Family-Centered</span>
+                        <p>
+                            I am a motivated individual driven by the desire to craft a meaningful narrative for my
+                            future. Balancing the imaginative scope of fiction with the strategic focus of digital
+                            gaming, I approach challenges with both creativity and determination. I am deeply grounded
+                            in gratitude and loyalty, viewing success as a means to honor my roots. I believe in working
+                            hard to build a prosperous life that uplifts the family and community that support me.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 CS Student Portfolio. All Rights Reserved.</p>
+    </footer>
+
+</body>
+
+</html>
